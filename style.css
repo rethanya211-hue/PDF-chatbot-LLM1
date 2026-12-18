@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+header {
+    background: #243b65;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #243b65;
+    margin-bottom: 20px;
+}
+
+.upload-area {
+    border: 2px dashed #64748b;
+    padding: 35px;
+    text-align: center;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.upload-area input {
+    margin-top: 20px;
+}
+
+#fileName {
+    margin-top: 15px;
+    color: #15803d;
+}
+
+.chat-box {
+    height: 320px;
+    overflow-y: auto;
+    background: #f8fafc;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    max-width: 85%;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #dbeafe;
+    margin-left: auto;
+}
+
+.bot {
+    background: #e2e8f0;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    background: #243b65;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #36558b;
+}
+
+.clear-btn {
+    background: #dc2626;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    .input-area button {
+        width: 100%;
+    }
+}
+
++
