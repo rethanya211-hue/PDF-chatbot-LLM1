@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Chatbot LLM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #243b65;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #243b65;
+            margin-bottom: 15px;
+        }
+
+        .upload-area {
+            border: 2px dashed #64748b;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        input[type="file"] {
+            margin-top: 18px;
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            background: #f8fafc;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            max-width: 85%;
+            line-height: 1.5;
+        }
+
+        .user {
+            background: #dbeafe;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #e2e8f0;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            background: #243b65;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #36558b;
+        }
+
+        #fileName {
+            margin-top: 15px;
+            color: green;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 PDF-CHATBOT-LLM</h1>
+    <p>Upload your PDF and ask questions using AI</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📄 Upload PDF</h2>
+
+        <div class="upload-area">
+            <p>Select your PDF document</p>
+
+            <input
+                type="file"
+                id="pdfFile"
+                accept=".pdf"
+                onchange="uploadPDF()"
+            >
+
+            <p id="fileName">No PDF selected</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>💬 Chat with your PDF</h2>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">
+                Hello! Welcome to PDF Chatbot.
+                Upload a PDF and ask your questions.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask a question about your PDF..."
+            >
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <br>
+        <button onclick="clearChat()">Clear Chat</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>PDF-CHATBOT-LLM | AI Powered PDF Assistant</p>
+</footer>
+
+<script>
+    function uploadPDF() {
+        const file = document.getElementById("pdfFile").files[0];
+
+        if (file) {
+            document.getElementById("fileName").innerText =
+                "Selected: " + file.name;
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById("question");
+        const question = input.value.trim();
+
+        if (question === "") {
+            alert("Please enter a question!");
+            return;
+        }
+
+        addMessage(question, "user");
+
+        addMessage(
+            "HTML interface is ready! Connect your Python AI backend to generate answers from the uploaded PDF.",
+            "bot"
+        );
+
+        input.value = "";
+    }
+
+    function addMessage(text, type) {
+        const chatBox = document.getElementById("chatBox");
+
+        const message = document.createElement("div");
+        message.className = "message " + type;
+        message.textContent = text;
+
+        chatBox.appendChild(message);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function clearChat() {
+        document.getElementById("chatBox").innerHTML =
+            '<div class="message bot">Chat cleared! Ask a new question.</div>';
+    }
+</script>
+
+</body>
+</html>
